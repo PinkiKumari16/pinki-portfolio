@@ -106,6 +106,79 @@
     })();
   }
 
+  // Skills cloud: tags on a rotating 3D sphere (drag to spin)
+  (function skillsCloud() {
+    var box = document.getElementById("cloud");
+    if (!box || reduceMotion) return;
+    var items = Array.prototype.slice.call(box.querySelectorAll("li"));
+    var n = items.length;
+    if (!n) return;
+    box.classList.add("is-3d");
+
+    var pts = items.map(function (_, i) {
+      var k = i + 0.5, phi = Math.acos(1 - (2 * k) / n), th = Math.PI * (1 + Math.sqrt(5)) * k;
+      return { x: Math.cos(th) * Math.sin(phi), y: Math.sin(th) * Math.sin(phi), z: Math.cos(phi) };
+    });
+
+    var rotX = 0.25, rotY = 0, baseX = 0.0012, baseY = 0.0032, velX = baseX, velY = baseY;
+    var dragging = false, lastX = 0, lastY = 0, raf = 0, running = false, onScreen = true;
+
+    function render() {
+      var w = box.clientWidth, h = box.clientHeight;
+      var narrow = w < 560;
+      var rx = narrow ? Math.max(w * 0.5 - 66, w * 0.2) : w * 0.42, ry = h * (narrow ? 0.44 : 0.4);
+      var base = narrow ? 0.42 : 0.55, gain = narrow ? 0.5 : 0.6;
+      var cx = Math.cos(rotX), sx = Math.sin(rotX), cy = Math.cos(rotY), sy = Math.sin(rotY);
+      for (var i = 0; i < n; i++) {
+        var p = pts[i];
+        var y1 = p.y * cx - p.z * sx, z1 = p.y * sx + p.z * cx;
+        var x2 = p.x * cy + z1 * sy, z2 = -p.x * sy + z1 * cy;
+        var d = (z2 + 1) / 2;
+        var el = items[i];
+        el.style.transform = "translate(-50%,-50%) translate(" + (x2 * rx).toFixed(1) + "px," + (y1 * ry).toFixed(1) + "px) scale(" + (base + gain * d).toFixed(3) + ")";
+        el.style.opacity = (0.16 + 0.84 * d).toFixed(3);
+        el.style.zIndex = String(Math.round(d * 100));
+      }
+    }
+    function tick() {
+      if (!dragging) {
+        velX += (baseX - velX) * 0.04; velY += (baseY - velY) * 0.04;
+        rotX += velX; rotY += velY;
+      }
+      render();
+      raf = requestAnimationFrame(tick);
+    }
+    function start() { if (!running && onScreen && !document.hidden) { running = true; raf = requestAnimationFrame(tick); } }
+    function stop() { running = false; cancelAnimationFrame(raf); }
+
+    box.addEventListener("pointerdown", function (e) {
+      dragging = true; lastX = e.clientX; lastY = e.clientY;
+      box.classList.add("is-dragging");
+      if (box.setPointerCapture) box.setPointerCapture(e.pointerId);
+    });
+    box.addEventListener("pointermove", function (e) {
+      if (!dragging) return;
+      var dx = e.clientX - lastX, dy = e.clientY - lastY;
+      lastX = e.clientX; lastY = e.clientY;
+      rotY += dx * 0.006; rotX += dy * 0.006;
+      velY = dx * 0.0016; velX = dy * 0.0016;
+    });
+    function release() { dragging = false; box.classList.remove("is-dragging"); }
+    box.addEventListener("pointerup", release);
+    box.addEventListener("pointercancel", release);
+    window.addEventListener("resize", render);
+
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) {
+        onScreen = entries[0].isIntersecting;
+        onScreen ? start() : stop();
+      }).observe(box);
+    }
+    document.addEventListener("visibilitychange", function () { document.hidden ? stop() : start(); });
+    render();
+    start();
+  })();
+
   // Animated network background (hero)
   var canvas = document.getElementById("net");
   if (!canvas || !canvas.getContext) return;

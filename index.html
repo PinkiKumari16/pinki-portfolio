@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=5">
+  <link rel="stylesheet" href="styles.css?v=8">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -214,7 +214,56 @@
     <!-- SKILLS -->
     <section id="skills" class="section wrap reveal">
       <h2 class="section__title"><span class="mono">04</span> Skills</h2>
-      <div class="skills">
+      <ul class="cloud" id="cloud" aria-label="Skills cloud">
+        <li class="big">Zoho CRM</li>
+        <li class="med">DialNexa</li>
+        <li class="sm">SQL</li>
+        <li class="big">Zoho Books</li>
+        <li class="sm">Supabase</li>
+        <li class="med">Ozonetel</li>
+        <li class="big">Zoho Creator</li>
+        <li class="sm">MongoDB</li>
+        <li class="med">Webhooks</li>
+        <li class="sm">MySQL</li>
+        <li class="big">Zoho Campaigns</li>
+        <li class="med">JavaScript</li>
+        <li class="sm">Cloudflare D1</li>
+        <li class="big">Deluge</li>
+        <li class="sm">Git</li>
+        <li class="med">TypeScript</li>
+        <li class="big">Blueprints</li>
+        <li class="sm">GitHub</li>
+        <li class="med">Python</li>
+        <li class="sm">Postman</li>
+        <li class="big">Custom Widgets</li>
+        <li class="med">React.js</li>
+        <li class="sm">Vercel</li>
+        <li class="big">Automation</li>
+        <li class="sm">Cloudflare Workers</li>
+        <li class="med">Next.js</li>
+        <li class="big">Integration</li>
+        <li class="sm">AWS</li>
+        <li class="med">Node.js</li>
+        <li class="sm">Express.js</li>
+        <li class="big">AI calling</li>
+        <li class="med">FastAPI</li>
+        <li class="sm">Redux</li>
+        <li class="big">Claude AI</li>
+        <li class="sm">Tailwind CSS</li>
+        <li class="med">Razorpay</li>
+        <li class="big">MCP</li>
+        <li class="sm">HTML</li>
+        <li class="med">Customization</li>
+        <li class="sm">CSS</li>
+        <li class="big">Zoho CRM REST API</li>
+        <li class="sm">Third-party APIs</li>
+        <li class="big">OAuth 2.0</li>
+      </ul>
+      <p class="cloud__hint mono">// drag to spin &middot; full list by category below</p>
+
+      <details class="skills-all">
+        <summary class="mono">See skills by category</summary>
+        <div class="skills">
         <div><h3 class="mono">zoho_platform</h3><ul class="tags"><li>Zoho CRM</li><li>Zoho Books</li><li>Zoho Creator</li><li>Zoho Campaigns</li><li>Customization</li><li>Automation</li><li>Integration</li><li>Custom Widgets</li></ul></div>
         <div><h3 class="mono">zoho_development</h3><ul class="tags"><li>Deluge</li><li>Blueprints</li><li>Zoho CRM REST API</li><li>OAuth 2.0</li><li>Webhooks</li><li>Third-party API integration</li></ul></div>
         <div><h3 class="mono">ai_and_integrations</h3><ul class="tags"><li>DialNexa (AI calling)</li><li>Claude AI</li><li>MCP</li><li>Ozonetel (cloud telephony)</li><li>Razorpay</li></ul></div>
@@ -222,6 +271,7 @@
         <div><h3 class="mono">frameworks</h3><ul class="tags"><li>React.js</li><li>Redux</li><li>Next.js</li><li>Node.js</li><li>Express.js</li><li>FastAPI</li><li>Tailwind CSS</li></ul></div>
         <div><h3 class="mono">data_tools_cloud</h3><ul class="tags"><li>Supabase</li><li>MongoDB</li><li>MySQL</li><li>Cloudflare D1</li><li>Git and GitHub</li><li>Postman</li><li>Vercel</li><li>Cloudflare Workers</li><li>AWS</li></ul></div>
       </div>
+      </details>
 
       <h2 class="section__title section__title--sub" id="education"><span class="mono">05</span> Education</h2>
       <div class="grid grid--2">
@@ -268,6 +318,6 @@
     <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><path fill="currentColor" d="M16.02 3C9.38 3 4 8.37 4 15c0 2.12.55 4.18 1.6 6L4 29l8.2-1.56A12 12 0 0 0 16.02 27C22.65 27 28 21.63 28 15S22.65 3 16.02 3Zm0 21.9c-1.8 0-3.55-.48-5.08-1.4l-.36-.22-4.86.93.97-4.73-.24-.38A9.88 9.88 0 0 1 6.12 15c0-5.46 4.44-9.9 9.9-9.9 5.45 0 9.88 4.44 9.88 9.9 0 5.45-4.43 9.9-9.88 9.9Zm5.43-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z"/></svg>
   </a>
 
-  <script src="script.js?v=2" defer></script>
+  <script src="script.js?v=5" defer></script>
 </body>
 </html>
