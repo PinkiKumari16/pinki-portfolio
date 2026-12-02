@@ -43,12 +43,40 @@
           }
         });
       },
-      { threshold: 0.08 }
+      { threshold: 0, rootMargin: "0px 0px 12% 0px" }
     );
     reveals.forEach(function (el) { io.observe(el); });
   } else {
     reveals.forEach(function (el) { el.classList.add("is-visible"); });
   }
+
+  // Fast, reliable in-page scrolling (replaces native smooth scroll, which lagged on this long page)
+  var scrollRaf = 0;
+  function goTo(y) {
+    cancelAnimationFrame(scrollRaf);
+    var start = window.scrollY, dist = y - start;
+    if (reduceMotion || Math.abs(dist) < 2) { window.scrollTo(0, y); return; }
+    var dur = Math.min(650, 280 + Math.abs(dist) * 0.12), t0 = performance.now();
+    function stop() { cancelAnimationFrame(scrollRaf); }
+    window.addEventListener("wheel", stop, { once: true, passive: true });
+    window.addEventListener("touchstart", stop, { once: true, passive: true });
+    (function step(now) {
+      var p = Math.min(1, (now - t0) / dur), e = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+      window.scrollTo(0, start + dist * e);
+      if (p < 1) scrollRaf = requestAnimationFrame(step);
+    })(t0);
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    var id = a.getAttribute("href").slice(1);
+    var target = id === "" || id === "top" ? null : document.getElementById(id);
+    if (id !== "" && id !== "top" && !target) return;
+    e.preventDefault();
+    var y = target ? Math.max(0, Math.round(target.getBoundingClientRect().top + window.scrollY - 84)) : 0;
+    goTo(y);
+    if (history.replaceState) history.replaceState(null, "", target ? "#" + id : window.location.pathname + window.location.search);
+  });
 
   // Active nav link while scrolling
   var links = document.querySelectorAll('.nav__menu a[href^="#"]:not(.btn)');
