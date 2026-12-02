@@ -11,18 +11,18 @@ const NAVY = "#0a192f", TEAL = "#54d6bb", ORANGE = "#f97316", MUTED = "#9db0c9";
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
 
 const projects = [
-  { file: "dialnexa-ai-calling", title: "DialNexa AI calling", sub: "Zoho CRM  >  lead workflow",
-    nodes: ["New lead", "AI call", "CRM updated", "Round robin", "Owner notified"], hot: [1] },
-  { file: "claude-estimate-assistant", title: "Claude AI estimate assistant", sub: "Zoho CRM + Zoho Books  >  MCP",
-    nodes: ["CRM deal", "Books items", "Preview", "Approval", "Draft Estimate"], hot: [3] },
-  { file: "crm-bridge", title: "Magppie to Sunrooof CRM Bridge", sub: "Two Zoho CRM organizations  >  OAuth",
+  { file: "dialnexa-ai-calling", title: "DialNexa AI Calling", sub: "Zoho CRM  >  Lead Workflow",
+    nodes: ["New Lead", "AI Call", "CRM Updated", "Round Robin", "Owner Notified"], hot: [1] },
+  { file: "claude-estimate-assistant", title: "Claude AI Estimate Assistant", sub: "Zoho CRM + Zoho Books  >  MCP",
+    nodes: ["CRM Deal", "Books Items", "Preview", "Approval", "Draft Estimate"], hot: [3] },
+  { file: "crm-bridge", title: "Magppie to Sunrooof CRM Bridge", sub: "Two Zoho CRM Organizations  >  OAuth",
     nodes: ["Magppie CRM", "Bridge", "Sunrooof CRM"], hot: [1] },
-  { file: "psm-auto-dialer", title: "PSM Auto-Dialer", sub: "Ozonetel calls  >  Zoho CRM stages",
-    nodes: ["CRM lead", "Ozonetel call", "Stage change", "CRM updated"], hot: [2] },
-  { file: "crm-widgets", title: "Custom Zoho CRM widgets", sub: "Blueprint transitions  >  JavaScript + Deluge",
-    nodes: ["Blueprint stage", "Widget form", "Next stage"], hot: [1] },
-  { file: "campaigns-billing", title: "Campaigns and billing automation", sub: "Zoho Campaigns + Zoho Books",
-    nodes: ["Campaign", "Open and click", "CRM", "Invoice"], hot: [1] },
+  { file: "psm-auto-dialer", title: "PSM Auto-Dialer", sub: "Ozonetel Calls  >  Zoho CRM Stages",
+    nodes: ["CRM Lead", "Ozonetel Call", "Stage Change", "CRM Updated"], hot: [2] },
+  { file: "crm-widgets", title: "Custom Zoho CRM Widgets", sub: "Blueprint Transitions  >  JavaScript + Deluge",
+    nodes: ["Blueprint Stage", "Widget Form", "Next Stage"], hot: [1] },
+  { file: "campaigns-billing", title: "Campaigns and Billing Automation", sub: "Zoho Campaigns + Zoho Books",
+    nodes: ["Campaign", "Open and Click", "CRM", "Invoice"], hot: [1] },
 ];
 
 const W = 640, H = 400, NW = 150, NH = 56;
@@ -76,11 +76,11 @@ function svg(p) {
   <rect x="0" y="0" width="${W}" height="44" rx="18" fill="rgba(255,255,255,0.05)"/>
   <rect x="0" y="26" width="${W}" height="18" fill="rgba(255,255,255,0.05)"/>
   <circle cx="26" cy="22" r="6" fill="#ff5f57"/><circle cx="46" cy="22" r="6" fill="#febc2e"/><circle cx="66" cy="22" r="6" fill="#28c840"/>
-  <text x="${W / 2}" y="27" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="${MUTED}">${esc(p.file)}.flow</text>
+  <text x="${W / 2}" y="27" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="${MUTED}">Workflow Diagram</text>
   <text x="40" y="84" font-family="Montserrat, Inter, Arial, sans-serif" font-size="20" font-weight="800" fill="#ffffff">${esc(p.title)}</text>
   <text x="40" y="106" font-family="JetBrains Mono, monospace" font-size="12" fill="${ORANGE}">${esc(p.sub)}</text>
   ${body}
-  <text x="40" y="${H - 28}" font-family="JetBrains Mono, monospace" font-size="11" fill="${MUTED}">// illustration of the workflow, not a screenshot of company data</text>
+  <text x="40" y="${H - 28}" font-family="JetBrains Mono, monospace" font-size="11" fill="${MUTED}">// Illustration of the workflow, not a screenshot of company data</text>
 </svg>
 `;
 }

@@ -173,7 +173,7 @@ h1, h2, h3, p { margin: 0; }
 .project > * { min-width: 0; }
 .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: 10px; margin-top: 20px; }
 .tiles li { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; background: rgba(0, 0, 0, 0.22); }
-.tiles b { display: block; font-weight: 500; font-size: 0.66rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+.tiles b { display: block; font-weight: 500; font-size: 0.66rem; color: var(--muted); letter-spacing: 0.02em; }
 .tiles span { display: block; margin-top: 4px; font-size: 0.78rem; color: var(--teal); line-height: 1.35; }
 .project .tags { margin-top: 18px; }
 

@@ -85,11 +85,11 @@
   var typed = document.getElementById("typed");
   if (typed && !reduceMotion) {
     var phrases = [
-      "Zoho CRM automations",
-      "AI calling workflows",
-      "Claude AI assistants",
-      "custom Zoho widgets",
-      "CRM-to-CRM integrations"
+      "Zoho CRM Automations",
+      "AI Calling Workflows",
+      "Claude AI Assistants",
+      "Custom Zoho Widgets",
+      "CRM-to-CRM Integrations"
     ];
     var pi = 0, ci = phrases[0].length, deleting = true;
     (function tick() {
