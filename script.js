@@ -7,6 +7,23 @@
   var year = document.getElementById("year");
   if (year) year.textContent = new Date().getFullYear();
 
+  // Theme toggle (dark default, cream light; remembered)
+  var themeBtn = document.getElementById("themeBtn");
+  var root = document.documentElement;
+  var netRGB = { a: "84,214,187", b: "249,115,22" };
+  function applyTheme(light, save) {
+    if (light) root.setAttribute("data-theme", "light"); else root.removeAttribute("data-theme");
+    netRGB = light ? { a: "14,138,118", b: "232,89,12" } : { a: "84,214,187", b: "249,115,22" };
+    if (themeBtn) themeBtn.setAttribute("aria-label", light ? "Switch to dark theme" : "Switch to light theme");
+    var m = document.querySelector('meta[name="theme-color"]');
+    if (m) m.setAttribute("content", light ? "#F4ECDE" : "#0A192F");
+    if (save) { try { localStorage.setItem("theme", light ? "light" : "dark"); } catch (e) {} }
+  }
+  applyTheme(root.getAttribute("data-theme") === "light", false);
+  if (themeBtn) themeBtn.addEventListener("click", function () {
+    applyTheme(root.getAttribute("data-theme") !== "light", true);
+  });
+
   // Mobile menu
   var toggle = document.querySelector(".nav__toggle");
   var menu = document.getElementById("menu");
@@ -224,20 +241,20 @@
         b = nodes[j];
         dx = a.x - b.x; dy = a.y - b.y; d = Math.sqrt(dx * dx + dy * dy);
         if (d < LINK) {
-          ctx.strokeStyle = "rgba(84,214,187," + (0.22 * (1 - d / LINK)).toFixed(3) + ")";
+          ctx.strokeStyle = "rgba(" + netRGB.a + "," + (0.22 * (1 - d / LINK)).toFixed(3) + ")";
           ctx.lineWidth = 1;
           ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
         }
       }
       dx = a.x - pointer.x; dy = a.y - pointer.y; d = Math.sqrt(dx * dx + dy * dy);
       if (d < 170) {
-        ctx.strokeStyle = "rgba(249,115,22," + (0.4 * (1 - d / 170)).toFixed(3) + ")";
+        ctx.strokeStyle = "rgba(" + netRGB.b + "," + (0.4 * (1 - d / 170)).toFixed(3) + ")";
         ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(pointer.x, pointer.y); ctx.stroke();
       }
     }
     for (i = 0; i < nodes.length; i++) {
       a = nodes[i];
-      ctx.fillStyle = a.hot ? "rgba(249,115,22,0.95)" : "rgba(84,214,187,0.85)";
+      ctx.fillStyle = a.hot ? "rgba(" + netRGB.b + ",0.95)" : "rgba(" + netRGB.a + ",0.85)";
       ctx.beginPath(); ctx.arc(a.x, a.y, a.hot ? a.r + 0.8 : a.r, 0, 6.2832); ctx.fill();
     }
   }
