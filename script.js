@@ -123,11 +123,17 @@
     var rotX = 0.25, rotY = 0, baseX = 0.0012, baseY = 0.0032, velX = baseX, velY = baseY;
     var dragging = false, lastX = 0, lastY = 0, raf = 0, running = false, onScreen = true;
 
+    var widest = 0;
+    function measure() {
+      widest = 0;
+      for (var i = 0; i < n; i++) widest = Math.max(widest, items[i].offsetWidth);
+    }
     function render() {
       var w = box.clientWidth, h = box.clientHeight;
-      var narrow = w < 560;
-      var rx = narrow ? Math.max(w * 0.5 - 66, w * 0.2) : w * 0.42, ry = h * (narrow ? 0.44 : 0.4);
-      var base = narrow ? 0.42 : 0.55, gain = narrow ? 0.5 : 0.6;
+      // shrink the whole cloud on small screens, then size the orbit from the widest real tag so nothing is clipped
+      var k = Math.min(1, 0.52 + w / 1400), base = 0.5 * k, gain = 0.6 * k;
+      var rx = Math.max(w / 2 - (widest / 2) * (base + gain) - 8, w * 0.1);
+      var ry = h * 0.42;
       var cx = Math.cos(rotX), sx = Math.sin(rotX), cy = Math.cos(rotY), sy = Math.sin(rotY);
       for (var i = 0; i < n; i++) {
         var p = pts[i];
@@ -166,7 +172,10 @@
     function release() { dragging = false; box.classList.remove("is-dragging"); }
     box.addEventListener("pointerup", release);
     box.addEventListener("pointercancel", release);
-    window.addEventListener("resize", render);
+    function relayout() { measure(); render(); }
+    if ("ResizeObserver" in window) new ResizeObserver(relayout).observe(box);
+    window.addEventListener("resize", relayout);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(relayout);
 
     if ("IntersectionObserver" in window) {
       new IntersectionObserver(function (entries) {
@@ -175,6 +184,7 @@
       }).observe(box);
     }
     document.addEventListener("visibilitychange", function () { document.hidden ? stop() : start(); });
+    measure();
     render();
     start();
   })();
