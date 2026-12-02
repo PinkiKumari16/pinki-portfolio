@@ -13,7 +13,14 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-padding-top: 96px; }
+html { scroll-padding-top: 96px; scrollbar-width: thin; scrollbar-color: rgba(157, 176, 201, 0.45) transparent; }
+html::-webkit-scrollbar { width: 6px; height: 6px; }
+html::-webkit-scrollbar-track { background: transparent; }
+html::-webkit-scrollbar-thumb { background: rgba(157, 176, 201, 0.4); border-radius: 6px; }
+html::-webkit-scrollbar-thumb:hover { background: rgba(84, 214, 187, 0.6); }
+.pd__scroll { scrollbar-width: thin; scrollbar-color: rgba(157, 176, 201, 0.45) transparent; }
+.pd__scroll::-webkit-scrollbar { width: 6px; }
+.pd__scroll::-webkit-scrollbar-thumb { background: rgba(157, 176, 201, 0.4); border-radius: 6px; }
 body {
   margin: 0;
   font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
