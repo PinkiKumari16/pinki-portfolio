@@ -97,7 +97,7 @@ h1, h2, h3, p { margin: 0; }
 .hero__type #typed { color: var(--orange); }
 .caret { display: inline-block; width: 0.55em; height: 1.1em; margin-left: 3px; vertical-align: text-bottom; background: var(--orange); animation: blink 1s steps(1) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
-.hero__lead { margin-top: 18px; color: var(--muted); max-width: 56ch; font-size: 1.05rem; }
+.hero__lead { margin-top: 18px; color: var(--muted); max-width: 62ch; font-size: 1.02rem; }
 .hero__cta { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
 .stats { display: flex; flex-wrap: wrap; gap: 12px 34px; margin-top: 40px; color: var(--muted); font-size: 0.82rem; }
 .stats strong { color: var(--orange); font-size: 1.25rem; margin-right: 6px; }
